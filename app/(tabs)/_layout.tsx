@@ -1,35 +1,56 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+    <Tabs>
+
+      {/* LOGIN OCULTO */}
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Autentificacion de usuarios",
+          href: null, 
+        }}
+      />
+
+      {/* MENÚ */}
+      <Tabs.Screen
+        name="menu"
+        options={{
+          title: "MENÚ PRINCIPAL",
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="usuarios"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "ADMINISTRACIÓN DE USUARIOS",
+          href: null,
         }}
       />
+      <Tabs.Screen
+        name="materias"
+        options={{
+          title: "ADMINISTRACIÓN DE MATERIAS",
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="roles"
+        options={{
+          title: "ADMINISTRACIÓN DE ROLES",
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="carreras"
+        options={{
+          title: "ADMINISTRACIÓN DE CARRERAS",
+          href: null,
+        }}
+      />
+
+      
+
     </Tabs>
   );
 }
